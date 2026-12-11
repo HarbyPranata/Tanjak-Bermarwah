@@ -12,6 +12,16 @@
 
     <link rel="stylesheet" href="{{ asset('style.css') }}">
     <script src="{{ asset('js/script.js') }}" defer></script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MDNHJMZVS3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-MDNHJMZVS3');
+    </script>
 </head>
 <body>
 

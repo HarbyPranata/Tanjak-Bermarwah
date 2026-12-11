@@ -16,7 +16,7 @@ FROM serversideup/php:8.3-fpm-nginx
 USER root
 
 # Install MySQL PHP extension
-RUN install-php-extensions pdo_mysql
+RUN install-php-extensions pdo_mysql pdo_pgsql
 
 WORKDIR /var/www/html
 

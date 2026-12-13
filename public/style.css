@@ -2592,68 +2592,113 @@ body.cart-open {
 .admin-login-link { border: 1px solid var(--gold-dark); padding: 10px 14px; border-radius: 25px; color: var(--gold) !important; }
 @media (max-width: 768px) { .product-grid { gap: 14px; } .product-grid > .product-card { flex-basis: 245px; } .catalog-section { padding: 55px 0 70px; } }
 @media (max-width: 480px) { .product-grid > .product-card { flex-basis: 220px; } }
-/* =====================================
-   MERAPIKAN TINGGI CARD PRODUK
-===================================== */
+/* =========================================
+   KATALOG TERPADU DI HALAMAN HOME
+========================================= */
 
-.catalog-section .product-grid {
-    align-items: stretch;
+.catalog-section {
+    padding: 70px 0 85px;
 }
 
-.catalog-section .product-grid > .product-card {
-    flex: 0 0 263px;
-    min-width: 263px;
+/* Grid katalog horizontal */
+.catalog-section .product-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 263px;
+    grid-template-columns: none;
+    grid-template-rows: auto;
+
+    align-items: stretch;
+    gap: 20px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 4px 2px 18px;
+
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--catalog-gold) #29251d;
+
+    cursor: grab;
+}
+
+.catalog-section .product-grid:active {
+    cursor: grabbing;
+}
+
+/* Kartu produk */
+.catalog-section .product-card {
+    min-width: 0;
     display: flex;
     flex-direction: column;
+    scroll-snap-align: start;
 }
 
-.catalog-section .product-card {
-    height: auto;
-}
-
+/* Gambar */
 .catalog-section .product-image {
     flex-shrink: 0;
 }
 
+/* Informasi produk */
 .catalog-section .product-info {
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
+/* Nama produk maksimal 2 baris */
 .catalog-section .product-info h3 {
     min-height: 2.6em;
     line-height: 1.3;
+
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+
     overflow: hidden;
 }
 
+/* Deskripsi mengisi ruang yang tersedia */
 .catalog-section .product-description {
     flex-grow: 1;
 }
 
+/* Harga */
 .catalog-section .product-price {
     margin-top: 25px;
 }
 
+/* Tombol selalu berada di bagian bawah */
 .catalog-section .product-cart-controls {
     margin-top: auto;
     padding-top: 20px;
 }
 
+.admin-login-link {
+    border: 1px solid var(--gold-dark);
+    padding: 10px 14px;
+    border-radius: 25px;
+    color: var(--gold) !important;
+}
+
+/* Tablet */
 @media (max-width: 768px) {
-    .catalog-section .product-grid > .product-card {
-        flex-basis: 245px;
-        min-width: 245px;
+    .catalog-section {
+        padding: 55px 0 70px;
+    }
+
+    .catalog-section .product-grid {
+        grid-auto-columns: 245px;
     }
 }
 
+/* Android / Mobile */
 @media (max-width: 480px) {
-    .catalog-section .product-grid > .product-card {
-        flex-basis: 220px;
-        min-width: 220px;
+    .catalog-section .product-grid {
+        grid-auto-columns: 220px;
     }
 }
 /* PERBAIKAN UKURAN LOGO NAVBAR */

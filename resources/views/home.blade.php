@@ -10,7 +10,7 @@
 
     <title>Tanjak Bermarwah | Pekanbaru</title>
 
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
+    <link rel="stylesheet" href="{{ asset('style.css') }}?v={{ md5_file(public_path('style.css')) }}">
     <script src="{{ asset('js/script.js') }}" defer></script>
 
     <!-- Google Analytics -->
